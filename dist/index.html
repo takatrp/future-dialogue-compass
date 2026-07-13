@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>未来対話コンパス</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brandMark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <p class="eyebrow">FUTURE DIALOGUE COMPASS</p>
+          <h1>未来対話コンパス</h1>
+          <p class="brandLead">5年後の事業の姿を、結論を急がず一緒に整理する</p>
+        </div>
+      </div>
+      <div class="toolbar" aria-label="ファイル操作">
+        <button type="button" class="button buttonGhost" id="loadButton">読込</button>
+        <button type="button" class="button buttonGhost" id="saveButton">JSON保存</button>
+        <button type="button" class="button buttonGhost" id="resetButton">新しく始める</button>
+        <input id="fileInput" type="file" accept="application/json,.json" hidden />
+      </div>
+    </header>
+
+    <div class="privacyBar">
+      <span class="privacyDot" aria-hidden="true"></span>
+      入力内容はこのブラウザ内だけに自動保存され、外部には送信されません。
+      <span id="saveStatus" role="status">保存済み</span>
+    </div>
+
+    <main class="appLayout">
+      <aside class="stepRail" aria-label="対話の進み具合">
+        <p class="railLabel">対話の流れ</p>
+        <ol class="stepList">
+          <li><button type="button" data-step-target="0"><span>1</span><b>対話の準備</b><small>今日の目的を合わせる</small></button></li>
+          <li><button type="button" data-step-target="1"><span>2</span><b>5年後の展望</b><small>続けたい姿を描く</small></button></li>
+          <li><button type="button" data-step-target="2"><span>3</span><b>方向性の分岐</b><small>候補と条件を確かめる</small></button></li>
+          <li><button type="button" data-step-target="3"><span>4</span><b>守りたいもの</b><small>優先順位と課題を知る</small></button></li>
+          <li><button type="button" data-step-target="4"><span>5</span><b>次の一歩</b><small>対話を持ち帰る</small></button></li>
+        </ol>
+        <div class="progressCard">
+          <div><span>対話メモの充実度</span><strong id="completionLabel">0%</strong></div>
+          <div class="progressTrack"><span id="completionBar"></span></div>
+          <p>未回答があっても大丈夫です。今は決めないことも、立派な対話の結果です。</p>
+        </div>
+      </aside>
+
+      <section class="dialogueWorkspace">
+        <form id="dialogueForm" novalidate>
+          <section class="stepPanel" data-step="0">
+            <div class="sectionHeading">
+              <div><p class="stepKicker">STEP 1</p><h2>対話の準備</h2></div>
+              <p>今日は「結論を出す場」ではなく、「何を大切にしたいかを言葉にする場」です。</p>
+            </div>
+
+            <div class="openingStatement">
+              <span aria-hidden="true">“</span>
+              <p>5年後を想像しながら、続ける・託す・形を変える・終えるという選択肢を同じテーブルに置きます。答えにくい項目は飛ばして構いません。</p>
+            </div>
+
+            <div class="fieldGrid twoColumns">
+              <label class="field"><span>会社・お客様名</span><input name="meta.client" autocomplete="organization" placeholder="例：〇〇株式会社" /></label>
+              <label class="field"><span>対話日</span><input name="meta.date" type="date" /></label>
+              <label class="field"><span>参加者</span><input name="meta.participants" placeholder="例：社長、専務、ご家族" /></label>
+              <label class="field"><span>担当者</span><input name="meta.facilitator" placeholder="例：巡回監査担当者" /></label>
+            </div>
+
+            <aside class="facilitatorNote">
+              <strong>対話のコツ</strong>
+              <p>「どうしますか？」の前に「なぜそう思いますか？」「何が守れたら安心ですか？」を尋ねます。選択肢の説明は、気持ちと条件を聞いた後に行います。</p>
+            </aside>
+          </section>
+
+          <section class="stepPanel" data-step="1" hidden>
+            <div class="sectionHeading">
+              <div><p class="stepKicker">STEP 2</p><h2>5年後の展望</h2></div>
+              <p>現在の制約から入らず、まず「どうありたいか」から話します。</p>
+            </div>
+
+            <fieldset class="choiceFieldset">
+              <legend>5年後、事業をどのような状態にしていたいですか？</legend>
+              <div class="choiceCards threeColumns">
+                <label><input type="radio" name="outlook" value="continue" /><span class="choiceIcon">↗</span><b>事業を継続したい</b><small>自分・親族・従業員・第三者など、担い手を考える</small></label>
+                <label><input type="radio" name="outlook" value="notContinue" /><span class="choiceIcon">◇</span><b>継続しない可能性が高い</b><small>何を残すか、どんな終え方がよいかを考える</small></label>
+                <label><input type="radio" name="outlook" value="undecided" /><span class="choiceIcon">…</span><b>まだ決めていない</b><small>迷いの理由と、判断に必要な材料を整理する</small></label>
+              </div>
+            </fieldset>
+
+            <label class="field fieldLarge"><span>そう考える理由・背景</span><textarea name="outlookReason" rows="4" placeholder="例：従業員の生活を守りたい。一方で、後継者の負担も心配している。"></textarea></label>
+            <label class="field fieldLarge"><span>実現したい5年後の姿</span><textarea name="fiveYearVision" rows="4" placeholder="例：社長が現場を離れても、顧客と従業員が安心して事業を続けられる状態。"></textarea></label>
+          </section>
+
+          <section class="stepPanel" data-step="2" hidden>
+            <div class="sectionHeading">
+              <div><p class="stepKicker">STEP 3</p><h2>方向性の分岐</h2></div>
+              <p>5年後の展望に合わせ、必要な問いだけを表示します。</p>
+            </div>
+
+            <div id="branchPrompt" class="branchPrompt"></div>
+
+            <div id="continueBranch" hidden>
+              <fieldset class="choiceFieldset compact">
+                <legend>事業承継の時期は決めていますか？</legend>
+                <div class="pillChoices">
+                  <label><input type="radio" name="timing" value="within1" /><span>1年以内</span></label>
+                  <label><input type="radio" name="timing" value="within3" /><span>1〜3年</span></label>
+                  <label><input type="radio" name="timing" value="within5" /><span>3〜5年</span></label>
+                  <label><input type="radio" name="timing" value="after5" /><span>5年より先</span></label>
+                  <label><input type="radio" name="timing" value="undecided" /><span>未定</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="choiceFieldset compact">
+                <legend>現時点で考えている担い手は誰ですか？</legend>
+                <div class="choiceCards fiveColumns">
+                  <label><input type="radio" name="successor" value="self" /><b>自分</b><small>当面は現経営者が継続</small></label>
+                  <label><input type="radio" name="successor" value="family" /><b>親族</b><small>子・親族など</small></label>
+                  <label><input type="radio" name="successor" value="employee" /><b>役員・従業員</b><small>社内承継</small></label>
+                  <label><input type="radio" name="successor" value="thirdParty" /><b>第三者</b><small>M&Aなど</small></label>
+                  <label><input type="radio" name="successor" value="undecided" /><b>未定</b><small>比較から始める</small></label>
+                </div>
+              </fieldset>
+
+              <div id="selfQuestions" class="checkpointCard" hidden>
+                <p class="checkpointLabel">現経営者が続ける場合のチェックポイント</p>
+                <fieldset><legend>経営や意思決定をサポートしてくれる方・体制はありますか？</legend><div class="yesNo"><label><input type="radio" name="hasSupport" value="yes" /><span>はい</span></label><label><input type="radio" name="hasSupport" value="no" /><span>いいえ</span></label><label><input type="radio" name="hasSupport" value="unknown" /><span>わからない</span></label></div></fieldset>
+              </div>
+
+              <div id="internalQuestions" class="checkpointCard" hidden>
+                <p class="checkpointLabel">親族・社内承継のチェックポイント</p>
+                <fieldset><legend>候補者本人に、経営と株式を引き継ぐ意思はありますか？</legend><div class="yesNo"><label><input type="radio" name="successorWilling" value="yes" /><span>はい</span></label><label><input type="radio" name="successorWilling" value="no" /><span>いいえ</span></label><label><input type="radio" name="successorWilling" value="unknown" /><span>未確認</span></label></div></fieldset>
+                <fieldset><legend>話し合い・確認ができている項目（複数選択可）</legend><div class="checkPills"><label><input type="checkbox" name="candidateChecks" value="能力・適性" /><span>能力・適性</span></label><label><input type="checkbox" name="candidateChecks" value="意欲・覚悟" /><span>意欲・覚悟</span></label><label><input type="checkbox" name="candidateChecks" value="借入・保証の承継" /><span>借入・保証</span></label><label><input type="checkbox" name="candidateChecks" value="株式取得資金" /><span>株式取得資金</span></label></div></fieldset>
+                <fieldset data-requires-willing="yes"><legend>自社株の評価や承継時の税負担を概算していますか？</legend><div class="yesNo"><label><input type="radio" name="taxEstimated" value="yes" /><span>はい</span></label><label><input type="radio" name="taxEstimated" value="no" /><span>いいえ</span></label><label><input type="radio" name="taxEstimated" value="unknown" /><span>わからない</span></label></div></fieldset>
+                <fieldset data-requires-tax="yes"><legend>納税や株式買取に必要な資金の見通しは立っていますか？</legend><div class="yesNo"><label><input type="radio" name="taxAffordable" value="yes" /><span>はい</span></label><label><input type="radio" name="taxAffordable" value="no" /><span>いいえ</span></label><label><input type="radio" name="taxAffordable" value="unknown" /><span>わからない</span></label></div></fieldset>
+                <p class="microNote">税務上の自社株評価と、第三者が見る企業価値は同じとは限りません。それぞれ別の観点で確かめます。</p>
+              </div>
+
+              <div id="thirdPartyQuestions" class="checkpointCard" hidden>
+                <p class="checkpointLabel">第三者承継のチェックポイント</p>
+                <fieldset><legend>お相手の候補、または候補を探す方法は決まっていますか？</legend><div class="yesNo"><label><input type="radio" name="thirdPartyCandidate" value="yes" /><span>はい</span></label><label><input type="radio" name="thirdPartyCandidate" value="no" /><span>いいえ</span></label><label><input type="radio" name="thirdPartyCandidate" value="unknown" /><span>わからない</span></label></div></fieldset>
+                <fieldset><legend>話し合い・確認ができている項目（複数選択可）</legend><div class="checkPills"><label><input type="checkbox" name="thirdPartyChecks" value="決算・情報の透明性" /><span>決算・情報の透明性</span></label><label><input type="checkbox" name="thirdPartyChecks" value="相手の資金力" /><span>相手の資金力</span></label><label><input type="checkbox" name="thirdPartyChecks" value="事業規模と進行ペース" /><span>規模・進行ペース</span></label></div></fieldset>
+                <p class="microNote">候補探索では、情報開示の範囲、買い手の資金力、事業規模と進行ペースも確認します。</p>
+              </div>
+            </div>
+
+            <div id="notContinueBranch" hidden>
+              <fieldset class="choiceFieldset compact">
+                <legend>人・設備・資金・顧客や技術など、残したい経営資源はありますか？</legend>
+                <div class="yesNo large"><label><input type="radio" name="leaveResources" value="yes" /><span>残したい</span></label><label><input type="radio" name="leaveResources" value="no" /><span>特に残さない</span></label><label><input type="radio" name="leaveResources" value="unknown" /><span>まだわからない</span></label></div>
+              </fieldset>
+              <div id="resourceQuestions" class="checkpointCard" hidden>
+                <p class="checkpointLabel">残したい経営資源</p>
+                <div class="resourceGrid">
+                  <label><input type="checkbox" name="resources" value="人" /><span><b>人</b><small>従業員・チーム・関係者</small></span></label>
+                  <label><input type="checkbox" name="resources" value="モノ" /><span><b>モノ</b><small>設備・建物・製品・在庫</small></span></label>
+                  <label><input type="checkbox" name="resources" value="カネ" /><span><b>カネ</b><small>事業継続のための資金</small></span></label>
+                  <label><input type="checkbox" name="resources" value="情報" /><span><b>情報</b><small>顧客・技術・ノウハウ</small></span></label>
+                </div>
+                <label class="field"><span>具体的に残したいもの</span><textarea name="resourceNotes" rows="3" placeholder="例：ベテラン社員の雇用と、主要顧客との関係"></textarea></label>
+              </div>
+              <aside class="cautionCard" id="closureCaution" hidden><strong>廃業・清算を考えるときの確認</strong><p>従業員の雇用、取引先への影響、売却機会、成長機会を手放すことも含め、他の方法と比較してから手順を整理します。</p></aside>
+            </div>
+
+            <div id="undecidedBranch" class="checkpointCard" hidden>
+              <p class="checkpointLabel">まだ決めていないときの問い</p>
+              <ul class="questionList">
+                <li>「続けたい気持ち」と「続けにくい事情」は、それぞれ何ですか？</li>
+                <li>判断を急ぐ必要がある出来事はありますか？</li>
+                <li>何が分かれば、家族や幹部と話しやすくなりますか？</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="stepPanel" data-step="3" hidden>
+            <div class="sectionHeading">
+              <div><p class="stepKicker">STEP 4</p><h2>守りたいものと経営課題</h2></div>
+              <p>手段から選ぶのではなく、守りたい価値と解決したい課題から選択肢を比べます。</p>
+            </div>
+
+            <fieldset class="choiceFieldset compact">
+              <legend>どのような結論でも、優先して守りたいものは何ですか？（複数選択可）</legend>
+              <div class="checkPills">
+                <label><input type="checkbox" name="priorities" value="従業員の雇用" /><span>従業員の雇用</span></label>
+                <label><input type="checkbox" name="priorities" value="顧客・取引先" /><span>顧客・取引先</span></label>
+                <label><input type="checkbox" name="priorities" value="社名・地域での信用" /><span>社名・地域での信用</span></label>
+                <label><input type="checkbox" name="priorities" value="技術・ノウハウ" /><span>技術・ノウハウ</span></label>
+                <label><input type="checkbox" name="priorities" value="成長機会" /><span>成長機会</span></label>
+                <label><input type="checkbox" name="priorities" value="ご家族の安心" /><span>ご家族の安心</span></label>
+                <label><input type="checkbox" name="priorities" value="手取り・経済条件" /><span>手取り・経済条件</span></label>
+                <label><input type="checkbox" name="priorities" value="実行時期" /><span>実行時期</span></label>
+              </div>
+            </fieldset>
+
+            <div class="fieldGrid twoColumns">
+              <label class="field"><span>譲れない条件</span><textarea name="nonNegotiables" rows="4" placeholder="例：従業員の雇用条件を急に変えない"></textarea></label>
+              <label class="field"><span>いま一番の気がかり</span><textarea name="concerns" rows="4" placeholder="例：後継者候補にどこまで話してよいか"></textarea></label>
+            </div>
+
+            <fieldset class="choiceFieldset compact">
+              <legend>将来の選択肢と一緒に見ておきたい経営課題（複数選択可）</legend>
+              <div class="needGrid">
+                <label><input type="checkbox" name="needs" value="seniorOwner" /><span><b>年齢・体力</b><small>経営継続への備え</small></span></label>
+                <label><input type="checkbox" name="needs" value="noSuccessor" /><span><b>後継者不在</b><small>候補が決まっていない</small></span></label>
+                <label><input type="checkbox" name="needs" value="nonFamilyEmployees" /><span><b>雇用</b><small>親族外従業員を守りたい</small></span></label>
+                <label><input type="checkbox" name="needs" value="talentShortage" /><span><b>人材不足</b><small>採用・育成が難しい</small></span></label>
+                <label><input type="checkbox" name="needs" value="costPressure" /><span><b>原価高騰</b><small>収益が圧迫されている</small></span></label>
+                <label><input type="checkbox" name="needs" value="delayedInvestment" /><span><b>投資の遅れ</b><small>設備・デジタル化</small></span></label>
+                <label><input type="checkbox" name="needs" value="cashFlow" /><span><b>資金繰り</b><small>追加融資・立て直し</small></span></label>
+                <label><input type="checkbox" name="needs" value="inheritance" /><span><b>相続</b><small>自社株を含む負担</small></span></label>
+              </div>
+            </fieldset>
+
+            <div class="scaleGrid">
+              <label class="scaleField"><span><b>検討の準備度</b><output id="readinessOutput">3 / 5</output></span><input type="range" name="readiness" min="1" max="5" step="1" /></label>
+              <label class="scaleField"><span><b>検討の緊急度</b><output id="urgencyOutput">3 / 5</output></span><input type="range" name="urgency" min="1" max="5" step="1" /></label>
+            </div>
+          </section>
+
+          <section class="stepPanel" data-step="4" hidden>
+            <div class="sectionHeading">
+              <div><p class="stepKicker">STEP 5</p><h2>次の一歩</h2></div>
+              <p>今日決めたことではなく、今日見えたことを確認し、次回までの小さな行動を置きます。</p>
+            </div>
+
+            <div class="fieldGrid threeColumns">
+              <label class="field fieldWide"><span>次回までに確認・実行すること</span><input name="nextAction" placeholder="例：後継者候補と意向を確認する" /></label>
+              <label class="field"><span>担当</span><input name="nextOwner" placeholder="例：社長・担当者" /></label>
+              <label class="field"><span>期限</span><input type="date" name="nextDate" /></label>
+            </div>
+            <label class="field fieldLarge"><span>対話メモ</span><textarea name="notes" rows="6" placeholder="印象に残った言葉、迷い、家族・幹部に伝えること、次回確認したい資料など"></textarea></label>
+
+            <section class="resultSheet" id="resultSheet">
+              <div class="resultHeader">
+                <div><p>対話時点の整理</p><h3 id="resultRoute">方向性を一緒に探索する</h3></div>
+                <span class="routeBadge" id="routeBadge">仮説</span>
+              </div>
+              <div class="resultBody">
+                <section><h4>考えられる検討テーマ</h4><div id="supportCards" class="supportCards"></div></section>
+                <section><h4>次回までに確かめたいこと</h4><ul id="confirmationList" class="confirmationList"></ul></section>
+                <section id="needsResultSection"><h4>一緒に見ておく経営課題</h4><ul id="needsResult" class="tagList"></ul></section>
+              </div>
+              <p class="disclaimer">この結果は対話を進めるための仮説です。特定の手法を推奨・判定するものではありません。税務・法務・M&A等の判断は、必要資料を確認して専門家と検討してください。</p>
+            </section>
+
+            <div class="resultActions">
+              <button type="button" class="button buttonPrimary" id="copyButton">対話メモをコピー</button>
+              <button type="button" class="button buttonSecondary" id="markdownButton">Markdown保存</button>
+              <button type="button" class="button buttonSecondary" id="printButton">印刷・PDF保存</button>
+            </div>
+          </section>
+
+          <footer class="formNavigation">
+            <button type="button" class="button buttonGhost" id="backButton">← 前へ</button>
+            <p id="stepCounter">1 / 5</p>
+            <button type="button" class="button buttonPrimary" id="nextButton">次へ進む →</button>
+          </footer>
+        </form>
+      </section>
+
+      <aside class="liveSummary">
+        <div class="liveSummaryHeader"><p>LIVE SUMMARY</p><span id="summaryState">対話中</span></div>
+        <section><h2>いま見えている方向</h2><p id="liveRoute">まだ方向性は選ばれていません</p></section>
+        <section><h3>5年後に実現したい姿</h3><p id="liveVision" class="emptyText">入力すると、ここに要約されます</p></section>
+        <section><h3>守りたいもの</h3><div id="livePriorities" class="tagList"><span class="emptyTag">未選択</span></div></section>
+        <section><h3>次に確かめること</h3><ul id="liveConfirmations" class="miniList"><li>5年後の展望</li></ul></section>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
